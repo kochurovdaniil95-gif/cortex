@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cortex</title>
+<meta name="claude:search" content="Cortex — прототип недельного эксперимента: помогает ли письменный список дел работать продуктивнее. Мобильный тёмно-синий интерфейс с циановым акцентом: первый вход, дела на день, вечерняя оценка и итог недели.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="start">
+    <h1>Cortex</h1>
+    <p class="card">Незаконченные дела крутятся в голове и отвлекают. В экспериментах конкретный план снижал такие мысли. Проверь на себе: помогает ли список дел работать продуктивнее.</p>
+    <fieldset>
+      <legend>Насколько продуктивной была прошлая неделя?</legend>
+      <div class="scale" data-name="base"></div>
+    </fieldset>
+    <p class="error" aria-live="polite"></p>
+    <button class="main" id="begin">Начать</button>
+  </section>
+
+  <section id="today" hidden>
+    <button id="results" data-go="week">
+      <span class="row"><b>Итоги недели</b><b aria-hidden="true">›</b></span>
+      <span id="day-count"></span>
+      <span class="bar"><i id="progress"></i></span>
+    </button>
+    <h2>Сегодня</h2>
+    <div id="carry" hidden>
+      <p class="muted">Вчера не сделано:</p>
+      <ul id="carry-list"></ul>
+    </div>
+    <p class="muted" id="empty">Дел пока нет. Запиши первое ниже.</p>
+    <ul id="list"></ul>
+    <div class="add">
+      <input type="text" id="new" placeholder="Добавить дело" aria-label="Добавить дело" maxlength="200" enterkeyhint="done">
+      <button id="add" aria-label="Добавить">+</button>
+    </div>
+    <button class="ghost" id="rate-yesterday" hidden>Оценить вчерашний день</button>
+    <button class="main" id="rate">Оценить день</button>
+  </section>
+
+  <section id="evening" hidden>
+    <button class="link" data-go="today">Назад</button>
+    <h2 id="evening-title"></h2>
+    <fieldset>
+      <legend>Продуктивность дня</legend>
+      <div class="scale" data-name="day"></div>
+    </fieldset>
+    <p class="card muted" id="nolist">Дел не было, поэтому отмечено: не пользовался списком.</p>
+    <fieldset class="choice" id="help">
+      <legend>Помог ли список?</legend>
+      <label><input type="radio" name="help" value="yes">Да</label>
+      <label><input type="radio" name="help" value="partly">Частично</label>
+      <label><input type="radio" name="help" value="no">Нет</label>
+    </fieldset>
+    <p class="error" aria-live="polite"></p>
+    <button class="main" id="save-day">Сохранить</button>
+  </section>
+
+  <section id="week" hidden>
+    <button class="link" data-go="today">Назад</button>
+    <h2>Неделя</h2>
+    <div>
+      <p class="muted">Прошлая неделя → дни со списком</p>
+      <p class="big" id="compare"></p>
+    </div>
+    <div id="chart"></div>
+    <p class="muted">Голубой: со списком, серый: без списка, пусто: нет оценки.</p>
+    <p class="muted" id="details"></p>
+    <p class="card" id="verdict"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
